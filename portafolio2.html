@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 02 - Implementación de API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .code-comment {
+            color: #6a9955;
+        }
+        
+        .code-string {
+            color: #ce9178;
+        }
+        
+        .code-keyword {
+            color: #569cd6;
+        }
+        
+        .code-function {
+            color: #dcdcaa;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold gradient-text">💻 W</a>
+                    <span class="ml-3 text-gray-800 font-semibold hidden sm:block">Unidad 02</span>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-green-600 font-medium">← Volver al inicio</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-green-500 to-emerald-700 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center fade-in">
+                <div class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    UNIDAD 02
+                </div>
+                <h1 class="text-5xl font-bold mb-6">🔌 Implementación de Interfaz de Programación de Aplicaciones (API)</h1>
+                <p class="text-xl text-green-50 max-w-3xl mx-auto leading-relaxed">
+                    Aprende a implementar APIs REST y SOAP, integrando servicios web y gestionando autenticación de manera segura.
+                </p>
+                <div class="mt-10 flex flex-wrap justify-center gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg">
+                        <div class="text-3xl font-bold">5</div>
+                        <div class="text-sm text-green-100">Temas</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg">
+                        <div class="text-3xl font-bold">REST</div>
+                        <div class="text-sm text-green-100">Arquitectura</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg">
+                        <div class="text-3xl font-bold">API</div>
+                        <div class="text-sm text-green-100">Integración</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">📚 Introducción a las APIs</h2>
+                <div class="prose prose-lg">
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Una <strong>API (Application Programming Interface)</strong> es un conjunto de definiciones y protocolos que se utiliza para desarrollar e integrar el software de las aplicaciones. Las APIs permiten que diferentes aplicaciones
+                        se comuniquen entre sí de manera estructurada y segura.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        En esta unidad exploraremos diferentes tipos de APIs utilizadas en servicios populares, incluyendo geolocalización, redes sociales, bases de datos, plataformas en línea y servicios de streaming.
+                    </p>
+
+                    <div class="bg-green-50 border-l-4 border-green-500 p-6 my-8 rounded-r-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">🎯 Objetivos de Aprendizaje</h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span>Comprender los diferentes tipos de APIs y sus casos de uso</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span>Implementar autenticación OAuth 2.0 y manejo de tokens</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span>Consumir APIs REST utilizando métodos HTTP (GET, POST, PUT, DELETE)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span>Integrar servicios de terceros en aplicaciones web</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-600 mr-2">✓</span>
+                                <span>Manejar errores y limitaciones de rate limiting</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temas Principales -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">🗂️ Temas de la Unidad</h2>
+                <p class="text-xl text-gray-600">Explora cada tema para conocer las APIs y casos de uso</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- TEMA 1: APIs de Geolocalización -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-600 p-8 text-white">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="text-sm font-semibold opacity-90 mb-2">TEMA 1</div>
+                                <h3 class="text-3xl font-bold mb-3">📍 APIs de Geolocalización</h3>
+                                <p class="text-white/90 text-lg">Integración de servicios de geolocalización para aplicaciones web</p>
+                            </div>
+                            <div class="text-6xl ml-6">📍</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <!-- Información del Tema -->
+                        <div class="mb-8 bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-6 border border-blue-100">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="bg-gradient-to-r from-blue-500 to-cyan-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">📖</span> Información del Tema
+                            </h4>
+                            <div class="space-y-4">
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Las APIs de geolocalización permiten a las aplicaciones web determinar y utilizar la ubicación geográfica de los usuarios o dispositivos. Son esenciales para crear experiencias personalizadas basadas en la ubicación.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Estas APIs funcionan mediante diferentes tecnologías: GPS (satélites, precisión de 5-10 metros), WiFi (puntos de acceso cercanos, precisión de 10-50 metros), torres de telefonía celular (precisión de 100-1000 metros) y dirección IP (precisión a nivel
+                                    ciudad o región).
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Los casos de uso más comunes incluyen: aplicaciones de navegación y mapas, servicios de delivery y logística, redes sociales basadas en ubicación, búsqueda de negocios cercanos, análisis de tráfico y rutas óptimas, geofencing (alertas al entrar/salir
+                                    de zonas) y personalización de contenido regional.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- APIs Principales -->
+                        <div class="mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span class="bg-gradient-to-r from-blue-500 to-cyan-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">🔗</span> APIs Principales
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Google Maps API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Mapas interactivos, geocodificación y rutas. Incluye JavaScript API, Geocoding API, Directions API, Places API y Distance Matrix API</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Mapbox API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Mapas personalizables y navegación. Ofrece mapas vectoriales, navegación turn-by-turn, geocodificación y visualizaciones 3D</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">OpenStreetMap API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Datos de mapas de código abierto. Proyecto colaborativo con datos geográficos libres y actualizados por la comunidad</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">IP Geolocation API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Ubicación por dirección IP. Identifica país, región, ciudad, código postal y coordenadas aproximadas del usuario</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos de Implementación -->
+                        <div class="bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 mb-6">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">💡</span> Ejemplos de Implementación
+                            </h4>
+                            <ul class="grid md:grid-cols-2 gap-3">
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Obtener coordenadas de una dirección usando geocodificación</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Mostrar ubicación del usuario en tiempo real en un mapa interactivo</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Calcular rutas óptimas entre dos o más puntos</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Buscar restaurantes, tiendas o servicios cercanos a una ubicación</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar geofencing para notificaciones al entrar en zonas específicas</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Crear aplicación de tracking de delivery en tiempo real</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Código de Ejemplo -->
+                        <div class="mt-6">
+                            <button onclick="toggleCode('code-1')" class="bg-gradient-to-r from-blue-500 to-cyan-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center gap-2">
+                                <span>👨‍💻</span>
+                                Ver Ejemplo de Código
+                            </button>
+                            <div id="code-1" class="hidden mt-4">
+                                <div class="code-block">
+                                    <pre><code>
+<span class="code-comment">// Ejemplo: Obtener ubicación del usuario y geocodificación</span>
+<span class="code-comment">// 1. Obtener ubicación actual del navegador</span>
+navigator.geolocation.getCurrentPosition(
+  (position) => {
+    const lat = position.coords.latitude;
+    const lng = position.coords.longitude;
+    console.log(<span class="code-string">`Ubicación: ${lat}, ${lng}`</span>);
+    
+    <span class="code-comment">// 2. Geocodificación inversa con Mapbox</span>
+    fetch(<span class="code-string">`https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?access_token=YOUR_TOKEN`</span>)
+      .then(response => response.json())
+      .then(data => {
+        const direccion = data.features[0].place_name;
+        console.log(<span class="code-string">'Dirección:'</span>, direccion);
+      });
+  },
+  (error) => console.error(<span class="code-string">'Error:'</span>, error),
+  { enableHighAccuracy: true }
+);
+
+<span class="code-comment">// 3. Geocodificación directa (dirección a coordenadas)</span>
+fetch(<span class="code-string">'https://api.mapbox.com/geocoding/v5/mapbox.places/Los+Angeles.json?access_token=YOUR_TOKEN'</span>)
+  .then(response => response.json())
+  .then(data => {
+    console.log(<span class="code-string">'Coordenadas:'</span>, data.features[0].center);
+  });
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMA 2: APIs de Redes Sociales -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 p-8 text-white">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="text-sm font-semibold opacity-90 mb-2">TEMA 2</div>
+                                <h3 class="text-3xl font-bold mb-3">👥 APIs de Redes Sociales</h3>
+                                <p class="text-white/90 text-lg">Integración con plataformas de redes sociales para compartir contenido e iniciar sesión</p>
+                            </div>
+                            <div class="text-6xl ml-6">👥</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <!-- Información del Tema -->
+                        <div class="mb-8 bg-gradient-to-br from-gray-50 to-purple-50 rounded-xl p-6 border border-purple-100">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="bg-gradient-to-r from-purple-500 to-pink-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">📖</span> Información del Tema
+                            </h4>
+                            <div class="space-y-4">
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Las APIs de redes sociales permiten integrar funcionalidades de plataformas populares en aplicaciones web, facilitando la autenticación, publicación de contenido y acceso a datos de usuarios (con su consentimiento).
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    OAuth 2.0 es el estándar de autenticación utilizado por la mayoría de estas APIs. Permite que los usuarios autoricen aplicaciones sin compartir sus contraseñas, mediante tokens de acceso seguros con permisos específicos (scopes).
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Casos de uso principales: inicio de sesión social (Sign in with Facebook/Google), compartir contenido automáticamente en múltiples plataformas, obtener información de perfil para personalización, publicar actualizaciones programadas, analizar métricas
+                                    de engagement y crear integraciones para gestión de redes sociales.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- APIs Principales -->
+                        <div class="mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span class="bg-gradient-to-r from-purple-500 to-pink-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">🔗</span> APIs Principales
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Facebook Graph API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Publicaciones, perfil de usuario, autenticación OAuth. Permite acceder a datos de Facebook, Instagram y WhatsApp Business</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Twitter API v2</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Tweets, timeline, búsqueda y análisis. Ofrece búsqueda avanzada, streaming en tiempo real y análisis de sentimientos</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Instagram Graph API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Publicaciones, comentarios y métricas. Diseñado para cuentas empresariales y creadores de contenido</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">LinkedIn API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Perfil profesional y networking. Permite compartir contenido, acceder a conexiones y gestionar páginas de empresa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos de Implementación -->
+                        <div class="bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 mb-6">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">💡</span> Ejemplos de Implementación
+                            </h4>
+                            <ul class="grid md:grid-cols-2 gap-3">
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar "Login con Facebook/Google/Twitter" en tu aplicación</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Compartir contenido automáticamente en múltiples redes sociales</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Obtener información de perfil de usuario para personalización</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Publicar actualizaciones programadas en horarios óptimos</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Crear dashboard de análisis de redes sociales</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar comentarios sociales en tu sitio web</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Código de Ejemplo -->
+                        <div class="mt-6">
+                            <button onclick="toggleCode('code-2')" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center gap-2">
+                                <span>👨‍💻</span>
+                                Ver Ejemplo de Código
+                            </button>
+                            <div id="code-2" class="hidden mt-4">
+                                <div class="code-block">
+                                    <pre><code>
+<span class="code-comment">// Ejemplo: Autenticación con Facebook OAuth 2.0</span>
+<span class="code-comment">// 1. Configuración inicial</span>
+const APP_ID = <span class="code-string">'YOUR_APP_ID'</span>;
+const REDIRECT_URI = <span class="code-string">'https://tuapp.com/callback'</span>;
+const SCOPES = <span class="code-string">'email,public_profile,user_posts'</span>;
+
+<span class="code-comment">// 2. Iniciar flujo de autenticación</span>
+<span class="code-keyword">function</span> <span class="code-function">iniciarLogin</span>() {
+  const state = generarStateAleatorio(); <span class="code-comment">// Para prevenir CSRF</span>
+  sessionStorage.setItem(<span class="code-string">'oauth_state'</span>, state);
+  
+  const authUrl = <span class="code-string">'https://www.facebook.com/v18.0/dialog/oauth?'</span> +
+    <span class="code-string">`client_id=${APP_ID}&`</span> +
+    <span class="code-string">`redirect_uri=${REDIRECT_URI}&`</span> +
+    <span class="code-string">`scope=${SCOPES}&`</span> +
+    <span class="code-string">`state=${state}&`</span> +
+    <span class="code-string">`response_type=code`</span>;
+  
+  window.location.href = authUrl;
+}
+
+<span class="code-comment">// 3. Manejar callback (en tu servidor)</span>
+app.get(<span class="code-string">'/callback'</span>, async (req, res) => {
+  const { code, state } = req.query;
+  
+  <span class="code-comment">// Verificar state para prevenir CSRF</span>
+  <span class="code-keyword">if</span> (state !== sessionStorage.getItem(<span class="code-string">'oauth_state'</span>)) {
+    <span class="code-keyword">return</span> res.status(403).send(<span class="code-string">'Invalid state'</span>);
+  }
+  
+  <span class="code-comment">// Intercambiar código por token de acceso</span>
+  const tokenResponse = await fetch(<span class="code-string">'https://graph.facebook.com/v18.0/oauth/access_token?'</span> +
+    <span class="code-string">`client_id=${APP_ID}&`</span> +
+    <span class="code-string">`client_secret=YOUR_APP_SECRET&`</span> +
+    <span class="code-string">`code=${code}&`</span> +
+    <span class="code-string">`redirect_uri=${REDIRECT_URI}`</span>);
+  
+  const { access_token } = await tokenResponse.json();
+  
+  <span class="code-comment">// Obtener información del usuario</span>
+  const userResponse = await fetch(
+    <span class="code-string">`https://graph.facebook.com/v18.0/me?fields=id,name,email&access_token=${access_token}`</span>
+  );
+  const userData = await userResponse.json();
+  
+  console.log(<span class="code-string">'Usuario autenticado:'</span>, userData);
+});
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMA 3: APIs de Bases de Datos -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 p-8 text-white">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="text-sm font-semibold opacity-90 mb-2">TEMA 3</div>
+                                <h3 class="text-3xl font-bold mb-3">🗄️ APIs de Bases de Datos</h3>
+                                <p class="text-white/90 text-lg">Integración con servicios de bases de datos en la nube</p>
+                            </div>
+                            <div class="text-6xl ml-6">🗄️</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <!-- Información del Tema -->
+                        <div class="mb-8 bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 border border-green-100">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="bg-gradient-to-r from-green-500 to-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">📖</span> Información del Tema
+                            </h4>
+                            <div class="space-y-4">
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Las APIs de bases de datos en la nube (Database as a Service - DBaaS) permiten gestionar datos sin necesidad de configurar y mantener servidores de bases de datos propios. Ofrecen escalabilidad automática, backups y alta disponibilidad.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Tipos de bases de datos: SQL (relacionales como PostgreSQL, MySQL) para datos estructurados con relaciones complejas, y NoSQL (documentos, clave-valor, grafos) para datos flexibles, escalabilidad horizontal y rendimiento en tiempo real.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Ventajas principales: configuración en minutos sin infraestructura, escalabilidad automática según demanda, backups automáticos y recuperación ante desastres, seguridad integrada con encriptación, APIs RESTful y SDKs oficiales, y sincronización en tiempo
+                                    real entre dispositivos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- APIs Principales -->
+                        <div class="mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span class="bg-gradient-to-r from-green-500 to-teal-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">🔗</span> APIs Principales
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Firebase Realtime Database</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Base de datos NoSQL en tiempo real. Los datos se sincronizan automáticamente entre todos los clientes conectados</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">MongoDB Atlas API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Base de datos NoSQL escalable. Documentos flexibles en formato JSON con consultas potentes</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Supabase API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">PostgreSQL como servicio. Base de datos SQL completa con autenticación y almacenamiento integrados</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">AWS DynamoDB API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Base de datos NoSQL serverless de Amazon. Rendimiento consistente en milisegundos a cualquier escala</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos de Implementación -->
+                        <div class="bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 mb-6">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">💡</span> Ejemplos de Implementación
+                            </h4>
+                            <ul class="grid md:grid-cols-2 gap-3">
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en tiempo real</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Sincronización automática de datos entre múltiples dispositivos</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Consultas avanzadas con filtros, ordenamiento y paginación</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar sistema de autenticación y permisos por usuario</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Crear aplicación de chat con mensajes en tiempo real</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Dashboard con actualización automática de métricas</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Código de Ejemplo -->
+                        <div class="mt-6">
+                            <button onclick="toggleCode('code-3')" class="bg-gradient-to-r from-green-500 to-teal-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center gap-2">
+                                <span>👨‍💻</span>
+                                Ver Ejemplo de Código
+                            </button>
+                            <div id="code-3" class="hidden mt-4">
+                                <div class="code-block">
+                                    <pre><code>
+<span class="code-comment">// Ejemplo: Operaciones CRUD con Firebase Realtime Database</span>
+
+<span class="code-comment">// 1. Inicializar Firebase</span>
+import { initializeApp } <span class="code-keyword">from</span> <span class="code-string">'firebase/app'</span>;
+import { getDatabase, ref, set, get, update, remove, onValue } <span class="code-keyword">from</span> <span class="code-string">'firebase/database'</span>;
+
+const firebaseConfig = {
+  apiKey: <span class="code-string">'YOUR_API_KEY'</span>,
+  databaseURL: <span class="code-string">'https://your-project.firebaseio.com'</span>
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+<span class="code-comment">// 2. CREATE - Guardar datos</span>
+<span class="code-keyword">function</span> <span class="code-function">crearUsuario</span>(userId, nombre, email, edad) {
+  set(ref(database, <span class="code-string">'usuarios/'</span> + userId), {
+    nombre: nombre,
+    email: email,
+    edad: edad,
+    fechaCreacion: Date.now()
+  })
+  .then(() => console.log(<span class="code-string">'Usuario creado exitosamente'</span>))
+  .catch(error => console.error(<span class="code-string">'Error:'</span>, error));
+}
+
+<span class="code-comment">// 3. READ - Leer datos una vez</span>
+<span class="code-keyword">function</span> <span class="code-function">obtenerUsuario</span>(userId) {
+  get(ref(database, <span class="code-string">'usuarios/'</span> + userId))
+    .then((snapshot) => {
+      <span class="code-keyword">if</span> (snapshot.exists()) {
+        console.log(<span class="code-string">'Datos del usuario:'</span>, snapshot.val());
+      } <span class="code-keyword">else</span> {
+        console.log(<span class="code-string">'Usuario no encontrado'</span>);
+      }
+    });
+}
+
+<span class="code-comment">// 4. READ - Escuchar cambios en tiempo real</span>
+<span class="code-keyword">function</span> <span class="code-function">escucharUsuario</span>(userId) {
+  const userRef = ref(database, <span class="code-string">'usuarios/'</span> + userId);
+  onValue(userRef, (snapshot) => {
+    const data = snapshot.val();
+    console.log(<span class="code-string">'Usuario actualizado:'</span>, data);
+    <span class="code-comment">// Actualizar UI automáticamente</span>
+  });
+}
+
+<span class="code-comment">// 5. UPDATE - Actualizar datos parcialmente</span>
+<span class="code-keyword">function</span> <span class="code-function">actualizarEmail</span>(userId, nuevoEmail) {
+  update(ref(database, <span class="code-string">'usuarios/'</span> + userId), {
+    email: nuevoEmail,
+    ultimaActualizacion: Date.now()
+  })
+  .then(() => console.log(<span class="code-string">'Email actualizado'</span>))
+  .catch(error => console.error(<span class="code-string">'Error:'</span>, error));
+}
+
+<span class="code-comment">// 6. DELETE - Eliminar datos</span>
+<span class="code-keyword">function</span> <span class="code-function">eliminarUsuario</span>(userId) {
+  remove(ref(database, <span class="code-string">'usuarios/'</span> + userId))
+    .then(() => console.log(<span class="code-string">'Usuario eliminado'</span>))
+    .catch(error => console.error(<span class="code-string">'Error:'</span>, error));
+}
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMA 4: APIs de Plataformas en Línea -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                    <div class="bg-gradient-to-r from-orange-500 to-red-600 p-8 text-white">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="text-sm font-semibold opacity-90 mb-2">TEMA 4</div>
+                                <h3 class="text-3xl font-bold mb-3">🛒 APIs de Plataformas en Línea</h3>
+                                <p class="text-white/90 text-lg">Integración con plataformas de comercio electrónico y servicios online</p>
+                            </div>
+                            <div class="text-6xl ml-6">🛒</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <!-- Información del Tema -->
+                        <div class="mb-8 bg-gradient-to-br from-gray-50 to-orange-50 rounded-xl p-6 border border-orange-100">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="bg-gradient-to-r from-orange-500 to-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">📖</span> Información del Tema
+                            </h4>
+                            <div class="space-y-4">
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Las APIs de plataformas en línea permiten integrar funcionalidades de comercio electrónico, procesamiento de pagos y gestión de tiendas online en aplicaciones web, automatizando procesos de venta y facilitando transacciones seguras.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Procesamiento de pagos: las pasarelas de pago como Stripe y PayPal permiten aceptar tarjetas de crédito/débito, pagos digitales y transferencias bancarias. Manejan la seguridad PCI-DSS y protección contra fraude automáticamente.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Stripe API: líder en APIs de pago modernas, soporta más de 135 monedas, métodos de pago locales, suscripciones recurrentes, facturación automática, prevención de fraude con machine learning, webhooks para eventos en tiempo real, y dashboard completo de
+                                    análisis.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- APIs Principales -->
+                        <div class="mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span class="bg-gradient-to-r from-orange-500 to-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">🔗</span> APIs Principales
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Stripe API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Procesamiento de pagos en línea. Acepta tarjetas, wallets digitales, transferencias. Soporta suscripciones y facturación</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">PayPal API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Pagos y transferencias globales. Checkout rápido, protección de comprador/vendedor, pagos en cuotas</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Shopify API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Gestión completa de tienda online. Productos, pedidos, clientes, inventario y analytics</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Amazon MWS API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Marketplace de Amazon. Gestión de inventario, precios, pedidos y fulfillment (FBA)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos de Implementación -->
+                        <div class="bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 mb-6">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">💡</span> Ejemplos de Implementación
+                            </h4>
+                            <ul class="grid md:grid-cols-2 gap-3">
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Procesar pagos con tarjeta de crédito de forma segura</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Gestionar inventario y stock de productos en tiempo real</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar sistema de suscripciones recurrentes mensuales</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Seguimiento de pedidos y notificaciones automáticas</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Generar facturas y recibos automáticos por email</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Dashboard de ventas con métricas y análisis</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Código de Ejemplo -->
+                        <div class="mt-6">
+                            <button onclick="toggleCode('code-4')" class="bg-gradient-to-r from-orange-500 to-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center gap-2">
+                                <span>👨‍💻</span>
+                                Ver Ejemplo de Código
+                            </button>
+                            <div id="code-4" class="hidden mt-4">
+                                <div class="code-block">
+                                    <pre><code>
+<span class="code-comment">// Ejemplo: Procesar pago con Stripe</span>
+
+<span class="code-comment">// 1. BACKEND - Crear intención de pago (Node.js)</span>
+const stripe = require(<span class="code-string">'stripe'</span>)(<span class="code-string">'sk_test_YOUR_SECRET_KEY'</span>);
+
+app.post(<span class="code-string">'/crear-pago'</span>, async (req, res) => {
+  <span class="code-keyword">try</span> {
+    const { monto, moneda, descripcion } = req.body;
+    
+    <span class="code-comment">// Crear PaymentIntent</span>
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: monto * 100, <span class="code-comment">// Stripe usa centavos</span>
+      currency: moneda,
+      description: descripcion,
+      automatic_payment_methods: {
+        enabled: true,
+      },
+      metadata: {
+        order_id: <span class="code-string">'12345'</span>,
+        customer_email: <span class="code-string">'cliente@email.com'</span>
+      }
+    });
+    
+    res.json({
+      clientSecret: paymentIntent.client_secret
+    });
+  } <span class="code-keyword">catch</span> (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+<span class="code-comment">// 2. FRONTEND - Confirmar pago</span>
+const stripe = Stripe(<span class="code-string">'pk_test_YOUR_PUBLISHABLE_KEY'</span>);
+
+async <span class="code-keyword">function</span> <span class="code-function">procesarPago</span>() {
+  <span class="code-comment">// Obtener client secret del backend</span>
+  const response = await fetch(<span class="code-string">'/crear-pago'</span>, {
+    method: <span class="code-string">'POST'</span>,
+    headers: { <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span> },
+    body: JSON.stringify({
+      monto: 50.00,
+      moneda: <span class="code-string">'usd'</span>,
+      descripcion: <span class="code-string">'Compra de producto'</span>
+    })
+  });
+  
+  const { clientSecret } = await response.json();
+  
+  <span class="code-comment">// Confirmar pago con Stripe Elements</span>
+  const { error, paymentIntent } = await stripe.confirmCardPayment(
+    clientSecret,
+    {
+      payment_method: {
+        card: cardElement, <span class="code-comment">// Stripe Element</span>
+        billing_details: {
+          name: <span class="code-string">'Juan Pérez'</span>,
+          email: <span class="code-string">'juan@email.com'</span>
+        }
+      }
+    }
+  );
+  
+  <span class="code-keyword">if</span> (error) {
+    console.error(<span class="code-string">'Error en pago:'</span>, error.message);
+  } <span class="code-keyword">else if</span> (paymentIntent.status === <span class="code-string">'succeeded'</span>) {
+    console.log(<span class="code-string">'¡Pago exitoso!'</span>);
+    <span class="code-comment">// Mostrar confirmación al usuario</span>
+  }
+}
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMA 5: APIs de Servicios de Streaming -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-8 text-white">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="text-sm font-semibold opacity-90 mb-2">TEMA 5</div>
+                                <h3 class="text-3xl font-bold mb-3">🎬 APIs de Servicios de Streaming</h3>
+                                <p class="text-white/90 text-lg">Integración con plataformas de contenido multimedia</p>
+                            </div>
+                            <div class="text-6xl ml-6">🎬</div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <!-- Información del Tema -->
+                        <div class="mb-8 bg-gradient-to-br from-gray-50 to-purple-50 rounded-xl p-6 border border-purple-100">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">📖</span> Información del Tema
+                            </h4>
+                            <div class="space-y-4">
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Las APIs de servicios de streaming permiten integrar contenido multimedia (video, audio, transmisiones en vivo) en aplicaciones web, acceder a catálogos de contenido, gestionar reproducciones y obtener métricas de visualización.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    YouTube Data API: la plataforma de video más grande del mundo, permite buscar videos, obtener información de canales, gestionar playlists, acceder a comentarios, obtener estadísticas de visualización, subir videos (con autenticación OAuth), y controlar
+                                    reproducciones embebidas.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-justify">
+                                    Spotify Web API: servicio de streaming de música con 80+ millones de canciones, permite buscar artistas, álbumes y tracks, crear y gestionar playlists, obtener recomendaciones personalizadas, controlar reproducción (Playback API), acceder al perfil del
+                                    usuario y sus gustos, y análisis de audio detallado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- APIs Principales -->
+                        <div class="mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">🔗</span> APIs Principales
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">YouTube Data API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Acceso a videos, canales y playlists. Búsqueda, estadísticas, comentarios, suscripciones y gestión de contenido</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Spotify Web API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Música, playlists y recomendaciones. 80M+ canciones, análisis de audio, control de reproducción y perfil de usuario</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Twitch API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Streaming en vivo y contenido de videojuegos. Información de streams, clips, usuarios, estadísticas y chat</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-5 hover:border-green-400 hover:shadow-md transition-all">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <h5 class="font-bold text-gray-900 text-lg">Vimeo API</h5>
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">REST</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Gestión de videos profesionales. Subida, codificación, embedding personalizable y analytics avanzados</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos de Implementación -->
+                        <div class="bg-gradient-to-br from-gray-50 to-green-50 rounded-xl p-6 mb-6">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <span class="text-2xl mr-2">💡</span> Ejemplos de Implementación
+                            </h4>
+                            <ul class="grid md:grid-cols-2 gap-3">
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Buscar y reproducir videos con filtros personalizados</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Crear y gestionar playlists colaborativas de música</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Obtener estadísticas detalladas de visualización y engagement</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Implementar reproductor personalizado con controles avanzados</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Sistema de recomendaciones basado en preferencias del usuario</span>
+                                </li>
+                                <li class="flex items-start bg-white p-3 rounded-lg shadow-sm">
+                                    <span class="text-green-500 mr-2 mt-1">▸</span>
+                                    <span class="text-gray-700">Dashboard de analytics para creadores de contenido</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Código de Ejemplo -->
+                        <div class="mt-6">
+                            <button onclick="toggleCode('code-5')" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center gap-2">
+                                <span>👨‍💻</span>
+                                Ver Ejemplo de Código
+                            </button>
+                            <div id="code-5" class="hidden mt-4">
+                                <div class="code-block">
+                                    <pre><code>
+<span class="code-comment">// Ejemplo: Integración con YouTube Data API</span>
+
+<span class="code-comment">// 1. Buscar videos</span>
+async <span class="code-keyword">function</span> <span class="code-function">buscarVideos</span>(query, maxResultados = 10) {
+  const API_KEY = <span class="code-string">'YOUR_API_KEY'</span>;
+  const url = <span class="code-string">'https://www.googleapis.com/youtube/v3/search?'</span> +
+    <span class="code-string">`part=snippet&`</span> +
+    <span class="code-string">`q=${query}&`</span> +
+    <span class="code-string">`maxResults=${maxResultados}&`</span> +
+    <span class="code-string">`type=video&`</span> +
+    <span class="code-string">`key=${API_KEY}`</span>;
+  
+  <span class="code-keyword">try</span> {
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    console.log(<span class="code-string">`Resultados para "${query}":`</span>);
+    data.items.forEach(item => {
+      console.log({
+        titulo: item.snippet.title,
+        canal: item.snippet.channelTitle,
+        videoId: item.id.videoId,
+        thumbnail: item.snippet.thumbnails.medium.url,
+        descripcion: item.snippet.description,
+        fecha: item.snippet.publishedAt
+      });
+    });
+    
+    <span class="code-keyword">return</span> data.items;
+  } <span class="code-keyword">catch</span> (error) {
+    console.error(<span class="code-string">'Error buscando videos:'</span>, error);
+  }
+}
+
+<span class="code-comment">// 2. Obtener estadísticas de un video</span>
+async <span class="code-keyword">function</span> <span class="code-function">obtenerEstadisticasVideo</span>(videoId) {
+  const API_KEY = <span class="code-string">'YOUR_API_KEY'</span>;
+  const url = <span class="code-string">'https://www.googleapis.com/youtube/v3/videos?'</span> +
+    <span class="code-string">`part=statistics,contentDetails&`</span> +
+    <span class="code-string">`id=${videoId}&`</span> +
+    <span class="code-string">`key=${API_KEY}`</span>;
+  
+  const response = await fetch(url);
+  const data = await response.json();
+  const video = data.items[0];
+  
+  console.log({
+    vistas: video.statistics.viewCount,
+    likes: video.statistics.likeCount,
+    comentarios: video.statistics.commentCount,
+    duracion: video.contentDetails.duration
+  });
+}
+
+<span class="code-comment">// 3. Control del reproductor YouTube IFrame</span>
+let player;
+<span class="code-keyword">function</span> <span class="code-function">onYouTubeIframeAPIReady</span>() {
+  player = new YT.Player(<span class="code-string">'player'</span>, {
+    height: <span class="code-string">'390'</span>,
+    width: <span class="code-string">'640'</span>,
+    videoId: <span class="code-string">'VIDEO_ID'</span>,
+    events: {
+      <span class="code-string">'onReady'</span>: onPlayerReady,
+      <span class="code-string">'onStateChange'</span>: onPlayerStateChange
+    }
+  });
+}
+
+<span class="code-keyword">function</span> <span class="code-function">onPlayerReady</span>(event) {
+  <span class="code-comment">// Reproducir automáticamente</span>
+  event.target.playVideo();
+}
+
+<span class="code-keyword">function</span> <span class="code-function">onPlayerStateChange</span>(event) {
+  <span class="code-keyword">if</span> (event.data == YT.PlayerState.ENDED) {
+    console.log(<span class="code-string">'Video terminado'</span>);
+    <span class="code-comment">// Cargar siguiente video</span>
+  }
+}
+
+<span class="code-comment">// Controles del reproductor</span>
+<span class="code-keyword">function</span> <span class="code-function">reproducir</span>() { player.playVideo(); }
+<span class="code-keyword">function</span> <span class="code-function">pausar</span>() { player.pauseVideo(); }
+<span class="code-keyword">function</span> <span class="code-function">detener</span>() { player.stopVideo(); }
+<span class="code-keyword">function</span> <span class="code-function">silenciar</span>() { player.mute(); }
+<span class="code-keyword">function</span> <span class="code-function">cambiarVolumen</span>(volumen) { player.setVolume(volumen); }
+                                    </code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conceptos Clave -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-12 text-center">🔑 Conceptos Clave</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">🔐</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Autenticación</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-blue-600 mr-2">•</span>
+                            <span>API Keys - Claves únicas para identificar aplicaciones</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-600 mr-2">•</span>
+                            <span>OAuth 2.0 - Estándar de autorización con tokens</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-600 mr-2">•</span>
+                            <span>JWT Tokens - Tokens seguros con información codificada</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-600 mr-2">•</span>
+                            <span>Bearer Authentication - Autenticación mediante token en header</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">📡</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Métodos HTTP</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-purple-600 mr-2">•</span>
+                            <span>GET - Obtener datos sin modificarlos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-600 mr-2">•</span>
+                            <span>POST - Crear nuevos recursos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-600 mr-2">•</span>
+                            <span>PUT - Actualizar recursos completos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-600 mr-2">•</span>
+                            <span>PATCH - Actualizar parcialmente</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-600 mr-2">•</span>
+                            <span>DELETE - Eliminar recursos</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Best Practices</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>Manejo de errores - Try-catch y códigos HTTP</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>Rate limiting - Respetar límites de peticiones</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>Caching - Guardar respuestas para reducir llamadas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>Versionado - Usar versiones específicas de API</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>HTTPS - Siempre usar conexiones seguras</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-600 mr-2">•</span>
+                            <span>Async/Await - Manejar peticiones asíncronas</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <a href="index.html" class="w-full md:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-6 py-3 rounded-lg transition-all transform hover:scale-105 inline-flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path>
+                    </svg> Volver al Inicio
+                </a>
+                <a href="unidad3.html" class="w-full md:w-auto bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold px-8 py-4 rounded-xl transition-all transform hover:scale-105 shadow-lg hover:shadow-2xl inline-flex items-center justify-center gap-2">
+                    <span>Ver Siguiente Unidad ⚙️</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">© 2025 - Portafolio Académico | Universidad Tecnológica de Coahuila</p>
+            <p class="text-gray-500 mt-2 text-sm">Felix Tadeo y Alexis Gael | Desarrollo Web Orientado a Servicios</p>
+        </div>
+    </footer>
+
+    <script>
+        // Función para mostrar/ocultar bloques de código
+        function toggleCode(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+
+            // Cambiar texto del botón
+            const button = element.previousElementSibling;
+            const span = button.querySelector('span');
+            if (element.classList.contains('hidden')) {
+                span.textContent = '👨‍💻';
+            } else {
+                span.textContent = '👇';
+            }
+        }
+
+        // Smooth scroll para navegación interna
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Resaltar código al hacer clic
+        document.querySelectorAll('.code-block pre code').forEach(block => {
+            block.addEventListener('click', function() {
+                const selection = window.getSelection();
+                const range = document.createRange();
+                range.selectNodeContents(this);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            });
+        });
+    </script>
+</body>
+
+</html>
